@@ -9,6 +9,9 @@
 
 # Ignore everything in user/
 user/*
+# ... but keep the plugins dir traversable, then ignore its contents except curated plugins
+!user/plugins/
+user/plugins/*
 # ... except config sample
 !user/config-sample.php
 # ... core plugins
@@ -18,6 +21,8 @@ user/*
 !user/plugins/sample-page/
 !user/plugins/sample-plugin/
 !user/plugins/sample-toolbar/
+# ... cntently custom plugin (ships in the prod image via Dockerfile COPY user/)
+!user/plugins/cntently-dead-link-404/
 # ... example pages
 !user/pages/examplepage.php
 # ... and index.html files
